@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2FA Verification</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #2c5364;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #msg {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>2FA Verification</h2>
+
+    <p>Enter 6-digit code from Google Authenticator</p>
+
+    <input id="token" placeholder="123456">
+
+    <button onclick="verify()">Verify</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+async function verify() {
+
+    const msg = document.getElementById("msg");
+
+    const email = localStorage.getItem("email");
+
+    const res = await fetch("/verify-2fa", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            email: email,
+            token: document.getElementById("token").value
+        })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        msg.className = "error";
+        msg.innerText = data.error;
+        return;
+    }
+
+    
+    localStorage.setItem("token", data.token);
+
+    msg.className = "success";
+    msg.innerText = "Verified successfully 🚀";
+
+    
+    setTimeout(() => {
+    const role = localStorage.getItem("role");
+
+    if (role === "Admin") {
+        window.location.href = "/admin-page";
+    }
+    else if (role === "Manager") {
+        window.location.href = "/manager-page";
+    }
+    else {
+        window.location.href = "/user-page";
+    }
+
+    }, 1000);
+    }
+</script>
+
+</body>
+</html>

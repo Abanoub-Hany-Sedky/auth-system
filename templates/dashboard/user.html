@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(120deg, #1f4037, #99f2c8);
+}
+
+.nav {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.3);
+    color: white;
+}
+
+.container {
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+button {
+    background: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+    <h2>User Panel 👤</h2>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+    <h1>Welcome User 👋</h1>
+
+    <div class="card">
+        <h3>Your Account</h3>
+        <p>✔ View Profile</p>
+        <p>✔ Basic Access</p>
+    </div>
+</div>
+
+<script>
+function logout() {
+    localStorage.clear();
+    window.location.href = "/login-page";
+}
+</script>
+
+</body>
+</html>
